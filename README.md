@@ -1,16 +1,88 @@
-# React + Vite
+# Locations & Cities Interview Problem
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Problem Statement
 
-Currently, two official plugins are available:
+Build a React application that displays a list of locations (states). Users can click on a location to expand and view cities within that location. Both locations and cities have checkboxes for selection.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## Part 1: Display Locations
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### API Available
+- `getLocations()` - Returns array of locations
+  ```javascript
+  { id: 1, name: "California" }
+  ```
 
-## Expanding the ESLint configuration
+### Requirements
+1. Fetch locations when component mounts
+2. Display as a vertical list
+3. Each location shows:
+   - Checkbox (left)
+   - Location name
+   - Expand/collapse icon (right)
+4. Show loading spinner while fetching
+5. Handle errors if fetch fails
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Part 2: Expand to Show Cities
+
+### API Available
+- `getCities(locationId)` - Returns array of cities for that location
+  ```javascript
+  { id: 101, name: "Los Angeles", location_id: 1 }
+  ```
+
+### Requirements
+1. Make location rows clickable to expand/collapse
+2. First click → Fetch and display cities (indented/nested)
+3. Second click → Collapse (hide cities)
+4. Third click → Show cached cities (don't re-fetch)
+5. Each city shows:
+   - Checkbox (left)
+   - City name
+6. Show loading spinner while fetching cities
+7. Handle errors for individual location fetches
+
+---
+
+## Part 3: Checkbox Selection
+
+### Requirements
+1. Clicking location checkbox selects/deselects that location
+2. Clicking city checkbox selects/deselects that city
+3. Checkboxes should not trigger expand/collapse
+4. Track selected locations and cities in state
+5. (Optional) When location is selected, auto-select all its cities
+6. (Optional) When all cities are selected, auto-select location
+
+---
+
+## Common Follow-Ups
+
+### Select All / Deselect All
+- Add buttons at the top to select/deselect everything
+- Update all checkboxes accordingly
+
+### Show Selected Count
+- Display "X locations, Y cities selected"
+- Update in real-time as selections change
+
+### Search/Filter
+- Add search input to filter locations by name
+- Show matching locations and their cities
+
+### Disable/Enable States
+- Add a toggle to disable certain locations
+- Disabled locations are grayed out and can't be selected
+- Their cities also become disabled
+
+### Nested Expansion
+- Allow multiple locations to be expanded simultaneously
+- Or: Only allow one location expanded at a time (accordion)
+
+### Submit Selected
+- Add a "Submit" button
+- Log or display all selected location IDs and city IDs
+- Clear selections after submit
